@@ -7,6 +7,7 @@ import Navbar from "./components/Navbar";
 import StatusFilter from "./components/StatusFilter";
 import Dashboard from "./components/Dashboard";
 import AdminPanel from "./components/AdminPanel";
+import Footer from "./components/Footer";
 
 
 function calculateDistance(lat1, lon1, lat2, lon2) {
@@ -33,6 +34,7 @@ function App() {
   const [agencies, setAgencies] = useState([]);
   const [allAgencies, setAllAgencies] = useState([]);
   const [userLocation, setUserLocation] = useState(null);
+  
 
   const outOfStockCount = agencies.filter(
     (agency) => agency.status === "Out of Stock"
@@ -154,6 +156,7 @@ function App() {
       <MapView agencies={agencies} userLocation={userLocation} />
 
       <AdminPanel />
+      <Footer />
 
     </div>
   );
