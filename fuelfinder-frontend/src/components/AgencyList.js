@@ -2,25 +2,11 @@ import React from "react";
 import AgencyCard from "./AgencyCard";
 
 function AgencyList({ agencies }) {
-
   return (
-    <div>
-      <h2>Nearby LPG Agencies</h2>
-
-      {agencies.length === 0 ? (
-        <p>No agencies found.</p>
-      ) : (
-        agencies.map((agency, index) => (
-          <AgencyCard
-            key={index}
-            name={agency.name}
-            city={agency.city}
-            status={agency.status}
-            distance={agency.distance}
-          />
-        ))
-      )}
-
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))", gap: "15px" }}>
+      {agencies.map((agency) => (
+        <AgencyCard key={agency.id} agency={agency} />
+      ))}
     </div>
   );
 }

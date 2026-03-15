@@ -1,0 +1,37 @@
+/* MapView.css */
+
+.leaflet-container {
+  width: 100%;
+  height: 500px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  margin-bottom: 20px;
+}
+
+.current-location-marker {
+  width: 18px;
+  height: 18px;
+  background: #2563eb;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(37, 99, 235, 0.7);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.7); opacity: 0.9; }
+  50% { transform: scale(1.2); opacity: 0.4; }
+  100% { transform: scale(0.7); opacity: 0.9; }
+}
+
+.marker-green { background-color: #16a34a; border-radius: 50%; width: 16px; height: 16px; border: 2px solid #fff; }
+.marker-yellow { background-color: #eab308; border-radius: 50%; width: 16px; height: 16px; border: 2px solid #fff; }
+.marker-red { background-color: #dc2626; border-radius: 50%; width: 16px; height: 16px; border: 2px solid #fff; }
+
+.leaflet-popup-content-wrapper {
+  background: #fff;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}

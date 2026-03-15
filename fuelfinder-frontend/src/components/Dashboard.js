@@ -1,65 +1,52 @@
 import React from "react";
 
 function Dashboard({ agencies }) {
+  const total = agencies.length;
+  const outOfStock = agencies.filter(a => a.status === "Out of Stock").length;
+  const limited = agencies.filter(a => a.status === "Limited").length;
+  const nearest = agencies.find(a => a.nearest);
 
-const available = agencies.filter(
-  (agency) => agency.status === "Available"
-).length;
+  const cardStyle = {
+    flex: 1,
+    padding: "16px",
+    borderRadius: "8px",
+    background: "#fff",
+    boxShadow: "0 2px 6px rgba(0,0,0,0.1)",
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    gap: "6px"
+  };
 
-const limited = agencies.filter(
-  (agency) => agency.status === "Limited"
-).length;
+  const cardContainer = {
+    display: "flex",
+    gap: "16px",
+    flexWrap: "wrap",
+    marginBottom: "20px"
+  };
 
-const out = agencies.filter(
-  (agency) => agency.status === "Out of Stock"
-).length;
-
-return(
-
-<div style={{
-display:"flex",
-justifyContent:"center",
-gap:"20px",
-margin:"20px"
-}}>
-
-<div style={{
-background:"#16a34a",
-color:"white",
-padding:"15px",
-borderRadius:"8px",
-width:"180px"
-}}>
-<h3>Available</h3>
-<p>{available}</p>
-</div>
-
-<div style={{
-background:"#f59e0b",
-color:"white",
-padding:"15px",
-borderRadius:"8px",
-width:"180px"
-}}>
-<h3>Limited</h3>
-<p>{limited}</p>
-</div>
-
-<div style={{
-background:"#dc2626",
-color:"white",
-padding:"15px",
-borderRadius:"8px",
-width:"180px"
-}}>
-<h3>Out of Stock</h3>
-<p>{out}</p>
-</div>
-
-</div>
-
-);
-
+  return (
+    <div style={cardContainer}>
+      <div style={cardStyle}>
+        <h3>Total Agencies</h3>
+        <p>{total}</p>
+      </div>
+      <div style={{ ...cardStyle, background: "#f87171", color: "#fff" }}>
+        <h3>Out of Stock</h3>
+        <p>{outOfStock}</p>
+      </div>
+      <div style={{ ...cardStyle, background: "#facc15", color: "#000" }}>
+        <h3>Limited</h3>
+        <p>{limited}</p>
+      </div>
+      {nearest && (
+        <div style={{ ...cardStyle, background: "#4ade80", color: "#000" }}>
+          <h3>Nearest Agency</h3>
+          <p>{nearest.name}</p>
+        </div>
+      )}
+    </div>
+  );
 }
 
 export default Dashboard;

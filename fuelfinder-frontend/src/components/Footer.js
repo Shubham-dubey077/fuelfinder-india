@@ -2,16 +2,17 @@ import React from "react";
 
 function Footer() {
   return (
-    <div style={{
-      marginTop:"40px",
-      padding:"15px",
-      background:"#111",
-      color:"white",
-      textAlign:"center"
-    }}>
-      <p>FuelFinder India © 2026</p>
-      <p>Developed by Shubham Dubey</p>
-    </div>
+    <footer
+      style={{
+        textAlign: "center",
+        padding: "20px",
+        background: "#1e40af",
+        color: "white",
+        marginTop: "40px"
+      }}
+    >
+      <p>© 2026 FuelFinder India. All rights reserved.</p>
+    </footer>
   );
 }
 

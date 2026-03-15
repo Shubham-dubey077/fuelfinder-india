@@ -1,56 +1,27 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 
-function AdminPanel() {
+function AdminPanel({ agencies, setAgencies }) {
 
-  const [agencies, setAgencies] = useState([]);
-
-  useEffect(() => {
-    fetch("http://localhost:5000/api/agencies")
-      .then(res => res.json())
-      .then(data => setAgencies(data));
-  }, []);
-
-  const updateStatus = async (id, status) => {
-
-    await fetch(`http://localhost:5000/api/agencies/${id}`, {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ status })
-    });
-
-    window.location.reload();
-
+  const handleStatusChange = (id, newStatus) => {
+    const updated = agencies.map(a =>
+      a.id === id ? { ...a, status: newStatus } : a
+    );
+    setAgencies(updated);
   };
 
   return (
-    <div style={{padding:"20px"}}>
-
+    <div style={{ margin: "20px 0" }}>
       <h2>Admin Panel</h2>
-
-      {agencies.map((agency) => (
-
-        <div key={agency._id} style={{marginBottom:"10px"}}>
-
-          <b>{agency.name}</b> — {agency.status}
-
-          <select
-            onChange={(e)=>updateStatus(agency._id, e.target.value)}
-            defaultValue=""
-          >
-
-            <option value="" disabled>Update Status</option>
-            <option value="Available">Available</option>
+      {agencies.map(a => (
+        <div key={a.id} style={{ display: "flex", alignItems: "center", margin: "10px 0", padding: "10px", border: "1px solid #ccc", borderRadius: "8px" }}>
+          <span style={{ flex: 2 }}>{a.name}</span>
+          <select value={a.status} onChange={e => handleStatusChange(a.id, e.target.value)} style={{ flex: 1, padding: "4px", borderRadius: "4px" }}>
+            <option value="Open">Open</option>
             <option value="Limited">Limited</option>
             <option value="Out of Stock">Out of Stock</option>
-
           </select>
-
         </div>
-
       ))}
-
     </div>
   );
 }

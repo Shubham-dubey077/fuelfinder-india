@@ -1,31 +1,24 @@
 import React from "react";
 
-function Navbar(){
-
-return(
-
-<div style={{
-background:"#0f172a",
-color:"white",
-padding:"15px",
-display:"flex",
-justifyContent:"space-between"
-}}>
-
-<h2>FuelFinder</h2>
-
-<div>
-
-<span style={{marginRight:"20px"}}>Home</span>
-<span style={{marginRight:"20px"}}>Agencies</span>
-<span>About</span>
-
-</div>
-
-</div>
-
-);
-
+function Navbar() {
+  return (
+    <nav
+      style={{
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        background: "#1e40af",
+        color: "white",
+        padding: "14px 20px",
+        position: "sticky",
+        top: 0,
+        zIndex: 1000,
+        boxShadow: "0 2px 6px rgba(0,0,0,0.1)"
+      }}
+    >
+      <h1 style={{ margin: 0, fontSize: "24px" }}>FuelFinder India</h1>
+    </nav>
+  );
 }
 
 export default Navbar;

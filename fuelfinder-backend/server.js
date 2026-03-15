@@ -1,100 +1,53 @@
 const express = require("express");
-const mongoose = require("mongoose");
 const cors = require("cors");
-
-const Agency = require("./models/Agency");
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 
-/* ---------------- MongoDB Connection ---------------- */
+let agencies = [
+  { id: 1, name: "HP Gas Station", city: "Lucknow", status: "Open", lat: 26.8467, lng: 80.9462 },
+  { id: 2, name: "Indian Oil Station", city: "Kanpur", status: "Out of Stock", lat: 26.4499, lng: 80.3319 },
+  { id: 3, name: "Bharat Gas Agency", city: "Prayagraj", status: "Open", lat: 25.4358, lng: 81.8463 },
+];
 
-mongoose.connect("mongodb://127.0.0.1:27017/fuelfinder")
-.then(() => {
-  console.log("MongoDB Connected");
-})
-.catch((err) => {
-  console.log(err);
-});
-/* ---------------- Routes ---------------- */
-
-// Test Route
 app.get("/", (req, res) => {
   res.send("FuelFinder Backend Running");
 });
 
-
-/* -------- GET all agencies -------- */
-
-app.get("/api/agencies", async (req, res) => {
-  try {
-    const agencies = await Agency.find();
-    res.json(agencies);
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
+app.get("/api/agencies", (req, res) => {
+  res.json(agencies);
 });
 
-
-/* -------- ADD new agency -------- */
-
-app.post("/api/agencies", async (req, res) => {
-  try {
-
-    const agency = new Agency({
-      name: req.body.name,
-      city: req.body.city,
-      status: req.body.status,
-      lat: req.body.lat,
-      lng: req.body.lng
-    });
-
-    const savedAgency = await agency.save();
-
-    res.json(savedAgency);
-
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
+app.post("/api/agencies", (req, res) => {
+  const newAgency = {
+    id: Date.now(),
+    name: req.body.name,
+    city: req.body.city,
+    status: req.body.status,
+    lat: req.body.lat,
+    lng: req.body.lng,
+  };
+  agencies.push(newAgency);
+  res.json(newAgency);
 });
 
-app.put("/api/agencies/:id", async (req, res) => {
-  try {
-
-    const updatedAgency = await Agency.findByIdAndUpdate(
-      req.params.id,
-      { status: req.body.status },
-      { returnDocument: "after"  }
-    );
-
-    res.json(updatedAgency);
-
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
+app.put("/api/agencies/:id", (req, res) => {
+  const id = parseInt(req.params.id);
+  const index = agencies.findIndex(a => a.id === id);
+  if (index === -1) return res.status(404).json({ error: "Agency not found" });
+  agencies[index].status = req.body.status;
+  res.json(agencies[index]);
 });
 
-/* -------- DELETE agency -------- */
-
-app.delete("/api/agencies/:id", async (req, res) => {
-  try {
-
-    await Agency.findByIdAndDelete(req.params.id);
-
-    res.json({ message: "Agency deleted" });
-
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
+app.delete("/api/agencies/:id", (req, res) => {
+  const id = parseInt(req.params.id);
+  agencies = agencies.filter(a => a.id !== id);
+  res.json({ message: "Agency deleted" });
 });
-
-
-/* ---------------- Server ---------------- */
 
 const PORT = 5000;
-
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });

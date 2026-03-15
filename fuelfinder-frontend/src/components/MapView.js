@@ -1,86 +1,62 @@
 import React from "react";
+import { MapContainer, TileLayer, Marker, Popup, CircleMarker } from "react-leaflet";
+import "leaflet/dist/leaflet.css";
+import "./MapView.css";
 import L from "leaflet";
-import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
-
-
-// ICONS FOR LPG STATUS
-const greenIcon = new L.Icon({
-  iconUrl: "https://maps.google.com/mapfiles/ms/icons/green-dot.png",
-  iconSize: [32, 32]
-});
-
-const yellowIcon = new L.Icon({
-  iconUrl: "https://maps.google.com/mapfiles/ms/icons/yellow-dot.png",
-  iconSize: [32, 32]
-});
-
-const redIcon = new L.Icon({
-  iconUrl: "https://maps.google.com/mapfiles/ms/icons/red-dot.png",
-  iconSize: [32, 32]
-});
-
-
-// FUNCTION TO SELECT ICON BASED ON STATUS
-const getIcon = (status) => {
-
-  if (status === "Available") return greenIcon;
-
-  if (status === "Limited") return yellowIcon;
-
-  return redIcon;
-
-};
-
 
 function MapView({ agencies, userLocation }) {
 
-  const center = userLocation
-    ? [userLocation.lat, userLocation.lng]
-    : [25.4358, 81.8463];
+  const getMarkerColor = (status) => {
+    if (status === "Open") return "marker-green";
+    if (status === "Limited") return "marker-yellow";
+    if (status === "Out of Stock") return "marker-red";
+    return "marker-yellow";
+  };
+
+  const customIcon = (status) =>
+    L.divIcon({
+      className: getMarkerColor(status),
+      iconSize: [16, 16],
+    });
 
   return (
     <MapContainer
-      center={center}
-      zoom={7}
-      style={{ height: "400px", width: "80%", margin: "20px auto" }}
+      center={userLocation ? [userLocation.lat, userLocation.lng] : [26.8467, 80.9462]}
+      zoom={12}
+      scrollWheelZoom={true}
+      style={{ height: "500px", width: "100%", marginBottom: "20px" }}
     >
-
       <TileLayer
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
       />
 
-      {/* USER LOCATION */}
+      {/* Current Location */}
       {userLocation && (
-        <Marker position={[userLocation.lat, userLocation.lng]}>
-          <Popup>Your Location</Popup>
-        </Marker>
+        <CircleMarker
+          center={[userLocation.lat, userLocation.lng]}
+          radius={10}
+          pathOptions={{ color: "#2563eb", fillColor: "#2563eb", fillOpacity: 0.8 }}
+        />
       )}
 
-      {/* LPG AGENCIES */}
-      {agencies.map((agency, index) => (
+      {/* Agencies */}
+      {agencies.map((agency) => (
         <Marker
-          key={index}
+          key={agency.id}
           position={[agency.lat, agency.lng]}
-          icon={getIcon(agency.status)}
+          icon={customIcon(agency.status)}
         >
           <Popup>
             <b>{agency.name}</b>
             <br />
-            City: {agency.city}
-            <br />
             Status: {agency.status}
             <br />
-            Distance: {agency.distance || "Unknown"}
-            <br/>
-            {agency.nearest && (
-              <span style={{color:"green", fontWeight:"bold"}}>
-                ⭐ Nearest Agency
-              </span>
-            )}
+            City: {agency.city}
+            {agency.distance && <><br />Distance: {agency.distance}</>}
           </Popup>
         </Marker>
       ))}
-
     </MapContainer>
   );
 }
